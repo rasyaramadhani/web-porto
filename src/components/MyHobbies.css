@@ -1,0 +1,62 @@
+.hobbies-section {
+  position: relative;
+  margin-top: 96px;
+  padding-top: 72px;
+  border-top: 1px solid var(--color-border);
+  scroll-margin-top: 96px;
+}
+
+.hobbies-header { max-width: 680px; margin: 0 auto 40px; text-align: center; }
+.hobbies-eyebrow { color: var(--color-champagne); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.19em; }
+.hobbies-header h2 { margin-top: 16px; color: var(--color-ivory); font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.12; }
+.hobbies-subtitle { margin-top: 14px; color: var(--color-muted); font-size: 0.98rem; line-height: 1.7; }
+.hobbies-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.hobbies-header [data-hobby-reveal], .hobby-card[data-hobby-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 620ms ease, transform 620ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hobbies-header h2[data-hobby-reveal] { transition-delay: 90ms; }
+.hobbies-header .hobbies-subtitle[data-hobby-reveal] { transition-delay: 175ms; }
+.hobby-card[data-hobby-reveal] { transition-delay: var(--hobby-delay, 0ms); }
+.hobbies-header [data-hobby-reveal].is-visible, .hobby-card[data-hobby-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+.hobby-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.08;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-glass-border);
+  border-radius: 20px;
+  color: var(--color-ivory);
+  background: var(--color-glass-raised);
+  box-shadow: var(--shadow-glass), inset 0 1px rgba(var(--rgb-ivory), 0.08);
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 280ms cubic-bezier(0.2, 0.75, 0.25, 1), border-color 220ms ease, box-shadow 280ms ease;
+}
+
+.hobby-card:hover { transform: translateY(-5px); border-color: rgba(var(--rgb-champagne), 0.42); box-shadow: 0 25px 48px rgba(0, 0, 0, 0.36), 0 0 24px rgba(var(--rgb-champagne), 0.08), inset 0 1px rgba(var(--rgb-ivory), 0.14); }
+.hobby-card:focus-visible { outline: 3px solid var(--color-champagne); outline-offset: 4px; }
+.hobby-card > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hobby-card:hover > img { transform: scale(1.045); }
+.hobby-card::before { position: absolute; z-index: 1; inset: 0; background: linear-gradient(145deg, rgba(var(--rgb-ivory), 0.12), transparent 32%); content: ""; pointer-events: none; }
+.hobby-card__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--rgb-background), 0.08) 20%, rgba(var(--rgb-background), 0.16) 48%, rgba(var(--rgb-background), 0.92) 100%); }
+.hobby-card__number, .hobby-card__title, .hobby-card__hint { position: absolute; z-index: 2; }
+.hobby-card__number { top: 20px; left: 20px; color: var(--color-sand); font-size: 0.72rem; font-variant-numeric: tabular-nums; letter-spacing: 0.16em; }
+.hobby-card__title { right: 22px; bottom: 26px; left: 22px; color: var(--color-ivory); font-family: var(--font-display); font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 600; letter-spacing: -0.025em; }
+.hobby-card__hint { right: 20px; bottom: 31px; display: inline-flex; align-items: center; gap: 6px; color: var(--color-sand); font-size: 0.66rem; letter-spacing: 0.04em; opacity: 0.85; }
+.hobby-card__hint span { color: var(--color-champagne); }
+
+@media (max-width: 900px) { .hobbies-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+@media (max-width: 540px) {
+  .hobbies-section { margin-top: 72px; padding-top: 60px; }
+  .hobbies-header { margin-bottom: 30px; }
+  .hobbies-grid { grid-template-columns: 1fr; gap: 16px; }
+  .hobby-card { aspect-ratio: 1.1; }
+  .hobby-card__title { font-size: 1.9rem; }
+}
+@media (hover: none) { .hobby-card:hover { transform: none; } .hobby-card:hover > img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hobby-card, .hobby-card > img { transition-duration: 1ms !important; } }
+@media (max-width: 720px) { .hobby-card { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); } }
+@media (prefers-reduced-motion: reduce) { .hobbies-header [data-hobby-reveal], .hobby-card[data-hobby-reveal] { opacity: 1; transform: none; transition: none; } }

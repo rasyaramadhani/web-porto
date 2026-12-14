@@ -1,0 +1,265 @@
+.welcome-intro {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+  place-items: center;
+  padding: 32px 24px;
+  color: var(--color-ivory);
+  background: var(--color-background);
+  isolation: isolate;
+  background-image:
+    radial-gradient(ellipse at 50% 18%, rgba(var(--rgb-burgundy), 0.29), transparent 42%),
+    radial-gradient(ellipse at 92% 84%, rgba(var(--rgb-champagne), 0.06), transparent 31%);
+  animation: welcome-background-in 700ms ease-out both;
+}
+
+.welcome-intro::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(var(--rgb-sand), 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--rgb-sand), 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+  content: "";
+}
+
+.welcome-intro__glow {
+  position: absolute;
+  z-index: -1;
+  width: min(62vw, 680px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.welcome-intro__glow--burgundy {
+  top: 0;
+  left: -18%;
+  background: var(--color-primary);
+  animation: welcome-glow-drift 9s ease-in-out infinite alternate;
+}
+
+.welcome-intro__glow--champagne {
+  right: -18%;
+  bottom: -12%;
+  background: var(--color-champagne);
+  opacity: 0.075;
+  animation: welcome-glow-drift 11s ease-in-out infinite alternate-reverse;
+}
+
+.welcome-intro__content {
+  position: relative;
+  width: min(100%, 800px);
+  padding: clamp(36px, 7vw, 72px) clamp(22px, 6vw, 60px);
+  border: 1px solid rgba(var(--rgb-sand), 0.15);
+  border-radius: 30px;
+  background: rgba(var(--rgb-burgundy), 0.13);
+  box-shadow: 0 30px 100px rgba(12, 5, 8, 0.3), inset 0 1px rgba(var(--rgb-ivory), 0.08);
+  text-align: center;
+  backdrop-filter: blur(12px) saturate(112%);
+  -webkit-backdrop-filter: blur(12px) saturate(112%);
+  animation: welcome-content-in 900ms 150ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.welcome-intro__eyebrow {
+  color: var(--color-champagne);
+  font-size: clamp(0.64rem, 1.5vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  line-height: 1.6;
+  animation: welcome-eyebrow-in 850ms 250ms ease-out both;
+}
+
+.welcome-intro__name {
+  margin: 22px 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 18vw, 10.5rem);
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  line-height: 0.95;
+  text-indent: 0.13em;
+  text-shadow: 0 0 48px rgba(var(--rgb-primary), 0.2);
+  animation: welcome-name-reveal 1100ms 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.welcome-intro__role {
+  display: grid;
+  gap: 5px;
+  color: var(--color-sand);
+  font-size: clamp(0.62rem, 1.5vw, 0.79rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.6;
+  animation: welcome-content-in 700ms 950ms ease-out both;
+}
+
+.welcome-intro__tagline {
+  margin-top: 28px;
+  color: var(--color-muted);
+  font-size: clamp(0.88rem, 2vw, 1rem);
+  letter-spacing: 0.025em;
+  animation: welcome-content-in 700ms 1150ms ease-out both;
+}
+
+.welcome-intro__footer {
+  position: absolute;
+  right: clamp(24px, 6vw, 80px);
+  bottom: clamp(24px, 5vh, 48px);
+  left: clamp(24px, 6vw, 80px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.welcome-intro__progress {
+  width: min(200px, 45vw);
+  height: 2px;
+  overflow: hidden;
+  background: rgba(var(--rgb-sand), 0.22);
+}
+
+.welcome-intro__progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-champagne));
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: welcome-progress 3.6s linear both;
+}
+
+.welcome-intro__skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 10px 10px;
+  border: 0;
+  color: var(--color-sand);
+  background: transparent;
+  font: inherit;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.welcome-intro__skip:hover,
+.welcome-intro__skip:focus-visible {
+  color: var(--color-champagne);
+}
+
+.welcome-intro__skip:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 5px;
+}
+
+.welcome-intro__skip span {
+  color: var(--color-champagne);
+}
+
+.welcome-intro--leaving {
+  pointer-events: none;
+  animation: welcome-fade-out 650ms ease forwards;
+}
+
+.portfolio-main--waiting {
+  visibility: hidden;
+}
+
+.portfolio-main--visible {
+  animation: portfolio-fade-in 750ms ease-out both;
+}
+
+@keyframes welcome-background-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes welcome-content-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes welcome-eyebrow-in {
+  from { opacity: 0; letter-spacing: 0.55em; }
+  to { opacity: 1; letter-spacing: 0.32em; }
+}
+
+@keyframes welcome-name-reveal {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateY(12px); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+
+@keyframes welcome-glow-drift {
+  from { transform: translate3d(-3%, -2%, 0) scale(0.92); }
+  to { transform: translate3d(8%, 7%, 0) scale(1.08); }
+}
+
+@keyframes welcome-progress {
+  to { transform: scaleX(1); }
+}
+
+@keyframes welcome-fade-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes portfolio-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 520px) {
+  .welcome-intro__name {
+    font-size: clamp(4.25rem, 21vw, 7rem);
+    letter-spacing: 0.09em;
+    text-indent: 0.09em;
+  }
+
+  .welcome-intro__content {
+    padding: 38px 20px;
+    border-radius: 22px;
+  }
+
+  .welcome-intro__eyebrow {
+    letter-spacing: 0.23em;
+  }
+
+  .welcome-intro__role {
+    letter-spacing: 0.14em;
+  }
+
+  .welcome-intro__footer {
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-intro,
+  .welcome-intro__content,
+  .welcome-intro__eyebrow,
+  .welcome-intro__name,
+  .welcome-intro__role,
+  .welcome-intro__tagline,
+  .welcome-intro__glow,
+  .welcome-intro__progress span,
+  .portfolio-main--visible {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .welcome-intro__glow {
+    opacity: 0.08;
+  }
+
+  .welcome-intro__content { backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); }
+}

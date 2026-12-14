@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 800" role="img" aria-labelledby="title">
+  <title id="title">Placeholder foto portrait ketiga</title>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#3A252B"/><stop offset="1" stop-color="#2A1C20"/></linearGradient><radialGradient id="glow"><stop stop-color="#C6A15B" stop-opacity=".34"/><stop offset="1" stop-color="#C6A15B" stop-opacity="0"/></radialGradient></defs>
+  <path fill="url(#bg)" d="M0 0h450v800H0z"/><ellipse cx="370" cy="620" rx="260" ry="280" fill="url(#glow)"/><path d="M32 44h386v712H32z" fill="none" stroke="#D8C3A5" stroke-opacity=".18"/><text x="225" y="382" fill="#F3EBDD" font-family="Arial,sans-serif" font-size="17" letter-spacing="5" text-anchor="middle">YOUR PHOTO</text><text x="225" y="414" fill="#D8C3A5" font-family="Arial,sans-serif" font-size="11" letter-spacing="3" text-anchor="middle">03 / 04</text>
+</svg>

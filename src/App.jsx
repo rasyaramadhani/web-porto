@@ -1,0 +1,40 @@
+import AboutMe from "./components/AboutMe";
+import { useEffect, useState } from "react";
+import WelcomeIntro from "./components/WelcomeIntro";
+import Navbar from "./components/Navbar";
+import MyExperiences from "./components/MyExperiences";
+
+const INTRO_SESSION_KEY = "rasya-portfolio-intro-seen";
+
+function App() {
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return window.sessionStorage.getItem(INTRO_SESSION_KEY) !== "true";
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    if (!showIntro) return;
+
+    try {
+      window.sessionStorage.setItem(INTRO_SESSION_KEY, "true");
+    } catch {
+      // The intro still works if browser storage is unavailable.
+    }
+  }, [showIntro]);
+
+  return (
+    <>
+      {showIntro && <WelcomeIntro onComplete={() => setShowIntro(false)} />}
+      <Navbar />
+      <main id="home" className={showIntro ? "portfolio-main portfolio-main--waiting" : "portfolio-main portfolio-main--visible"}>
+        <AboutMe />
+        <MyExperiences />
+      </main>
+    </>
+  );
+}
+
+export default App;

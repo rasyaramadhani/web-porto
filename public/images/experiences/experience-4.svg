@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 450" role="img" aria-labelledby="title">
+  <title id="title">Experience image placeholder four</title>
+  <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#2A1C20"/><stop offset="1" stop-color="#3A252B"/></linearGradient><radialGradient id="r"><stop stop-color="#C6A15B" stop-opacity=".28"/><stop offset="1" stop-color="#C6A15B" stop-opacity="0"/></radialGradient></defs>
+  <path fill="url(#g)" d="M0 0h640v450H0z"/><ellipse cx="90" cy="370" rx="330" ry="280" fill="url(#r)"/><path d="M44 44h552v362H44z" fill="none" stroke="#D8C3A5" stroke-opacity=".14"/><path d="M44 344h552" stroke="#641E32" stroke-opacity=".52"/><text x="60" y="390" fill="#F3EBDD" font-family="Arial,sans-serif" font-size="13" letter-spacing="4">ADD EXPERIENCE IMAGE</text>
+</svg>
