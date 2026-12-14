@@ -50,12 +50,15 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
   background:
     radial-gradient(ellipse at 8% 0%, rgba(var(--rgb-primary), 0.2), transparent 38%),
     radial-gradient(ellipse at 92% 40%, rgba(var(--rgb-champagne), 0.045), transparent 32%),

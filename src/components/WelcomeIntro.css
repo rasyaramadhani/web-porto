@@ -3,11 +3,14 @@
   z-index: 20;
   inset: 0;
   display: grid;
-  min-width: 320px;
-  min-height: 100vh;
+  width: 100%;
+  min-width: 0;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
   overflow: hidden;
   place-items: center;
-  padding: 32px 24px;
+  padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   color: var(--color-ivory);
   background: var(--color-background);
   isolation: isolate;
@@ -58,6 +61,7 @@
 .welcome-intro__content {
   position: relative;
   width: min(100%, 800px);
+  min-width: 0;
   padding: clamp(36px, 7vw, 72px) clamp(22px, 6vw, 60px);
   border: 1px solid rgba(var(--rgb-sand), 0.15);
   border-radius: 30px;
@@ -111,9 +115,9 @@
 
 .welcome-intro__footer {
   position: absolute;
-  right: clamp(24px, 6vw, 80px);
-  bottom: clamp(24px, 5vh, 48px);
-  left: clamp(24px, 6vw, 80px);
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: max(24px, env(safe-area-inset-left));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -218,26 +222,46 @@
 }
 
 @media (max-width: 520px) {
+  .welcome-intro {
+    padding-top: max(18px, env(safe-area-inset-top));
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+    padding-left: max(16px, env(safe-area-inset-left));
+  }
+
+  .welcome-intro__content {
+    padding: clamp(28px, 7vh, 38px) 18px;
+  }
+
   .welcome-intro__name {
-    font-size: clamp(4.25rem, 21vw, 7rem);
+    font-size: clamp(3.75rem, 20vw, 7rem);
     letter-spacing: 0.09em;
     text-indent: 0.09em;
   }
 
-  .welcome-intro__content {
-    padding: 38px 20px;
-    border-radius: 22px;
-  }
-
   .welcome-intro__eyebrow {
-    letter-spacing: 0.23em;
+    font-size: clamp(0.58rem, 2.6vw, 0.72rem);
+    letter-spacing: 0.2em;
   }
 
   .welcome-intro__role {
-    letter-spacing: 0.14em;
+    font-size: clamp(0.58rem, 2.4vw, 0.72rem);
+    letter-spacing: 0.1em;
+  }
+
+  .welcome-intro__tagline {
+    margin-top: 22px;
+    font-size: 0.82rem;
+  }
+
+  .welcome-intro__content {
+    border-radius: 22px;
   }
 
   .welcome-intro__footer {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: max(16px, env(safe-area-inset-left));
     gap: 14px;
   }
 }

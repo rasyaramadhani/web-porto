@@ -1,11 +1,14 @@
 import { useState } from "react";
 import "./ProfilePhotoStack.css";
+import profilePhotoTwo from "../../W.jpeg";
+import profilePhotoThree from "../../WhatsApp Image 2026-07-22 at 13.37.46.jpeg";
+import profilePhotoFour from "../../IMG_5962.JPEG";
 
 const photos = [
   { src: "/images/portfolio/photo-1.jpg", alt: "Foto profil Rasya" },
-  { src: "W.jpeg", alt: "Placeholder foto kedua" },
-  { src: "WhatsApp Image 2026-07-22 at 13.37.46.jpeg", alt: "Placeholder foto ketiga" },
-  { src: "IMG_5962.jpeg", alt: "Placeholder foto keempat" },
+  { src: profilePhotoTwo, alt: "Foto profil Rasya" },
+  { src: profilePhotoThree, alt: "Foto profil Rasya" },
+  { src: profilePhotoFour, alt: "Foto profil Rasya" },
 ];
 
 const stackPositions = [
