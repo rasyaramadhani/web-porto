@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import WelcomeIntro from "./components/WelcomeIntro";
 import Navbar from "./components/Navbar";
 import MyExperiences from "./components/MyExperiences";
+import ProjectsExplorer from "./components/projects/ProjectsExplorer";
 
 const INTRO_SESSION_KEY = "rasya-portfolio-intro-seen";
 
@@ -32,6 +33,7 @@ function App() {
       <main id="home" className={showIntro ? "portfolio-main portfolio-main--waiting" : "portfolio-main portfolio-main--visible"}>
         <AboutMe />
         <MyExperiences />
+        <ProjectsExplorer />
       </main>
     </>
   );

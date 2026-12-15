@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import DetailFlipModal from "./DetailFlipModal";
 import "./MyHobbies.css";
+import hobbyPhoto from "../../i.JPEG";
 
 const hobbies = [
   {
@@ -20,7 +21,7 @@ const hobbies = [
   },
   {
     name: "Photography",
-    image: "/images/hobbies/photography.svg",
+    image: hobbyPhoto,
     description: "Framing light, color, and small moments worth remembering.",
   },
   {
