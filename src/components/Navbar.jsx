@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { motion, useScroll, useSpring } from "motion/react";
+import Magnetic from "./motion/Magnetic";
 import "./Navbar.css";
 
 const navigation = [
@@ -15,6 +17,12 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [availableTargets, setAvailableTargets] = useState({});
   const [isScrolled, setIsScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const availableSections = navigation
@@ -68,10 +76,11 @@ function Navbar() {
 
   return (
     <header className={`site-navbar${isScrolled ? " site-navbar--scrolled" : ""}`}>
+      <motion.div className="site-navbar__progress" style={{ scaleX: progress }} aria-hidden="true" />
       <div className="site-navbar__inner">
-        <a className="site-navbar__brand" href="#home" onClick={closeMenu} aria-label="Rasya, Home">
+        <Magnetic as="a" className="site-navbar__brand" href="#home" onClick={closeMenu} aria-label="Rasya, Home" strength={7}>
           RASYA<span>.</span>
-        </a>
+        </Magnetic>
 
         <button
           className={`site-navbar__toggle${menuOpen ? " site-navbar__toggle--open" : ""}`}

@@ -7,6 +7,19 @@
   background: transparent;
 }
 
+.site-navbar__progress {
+  position: fixed;
+  z-index: 16;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-champagne));
+  box-shadow: 0 0 14px rgba(var(--rgb-champagne), 0.35);
+  transform-origin: left;
+  pointer-events: none;
+}
+
 .site-navbar__inner {
   position: relative;
   display: flex;

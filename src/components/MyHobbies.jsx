@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { motion } from "motion/react";
 import DetailFlipModal from "./DetailFlipModal";
+import Reveal from "./motion/Reveal";
+import TiltCard from "./motion/TiltCard";
 import "./MyHobbies.css";
 import hobbyPhoto from "../../i.JPEG";
+import { hobbyGalleryData } from "../data/portfolioGalleryData";
 
 const hobbies = [
   {
@@ -37,56 +41,39 @@ const hobbies = [
 ];
 
 function MyHobbies() {
-  const sectionRef = useRef(null);
   const [selectedHobby, setSelectedHobby] = useState(null);
 
-  useEffect(() => {
-    const revealItems = sectionRef.current?.querySelectorAll("[data-hobby-reveal]");
-    if (!revealItems?.length) return undefined;
-
-    if (!("IntersectionObserver" in window)) {
-      revealItems.forEach((item) => item.classList.add("is-visible"));
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -28px 0px" });
-
-    revealItems.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section className="hobbies-section" aria-labelledby="hobbies-heading" ref={sectionRef}>
+    <section className="hobbies-section" aria-labelledby="hobbies-heading">
       <header className="hobbies-header">
-        <p className="hobbies-eyebrow" data-hobby-reveal>PERSONAL INTERESTS</p>
-        <h2 id="hobbies-heading" data-hobby-reveal>My Hobbies</h2>
-        <p className="hobbies-subtitle" data-hobby-reveal>Things I love doing beyond coding and technology.</p>
+        <Reveal><p className="hobbies-eyebrow">PERSONAL INTERESTS</p></Reveal>
+        <Reveal delay={0.08}><h2 id="hobbies-heading">My Hobbies</h2></Reveal>
+        <Reveal delay={0.16}><p className="hobbies-subtitle">Things I love doing beyond coding and technology.</p></Reveal>
       </header>
 
       <div className="hobbies-grid">
         {hobbies.map((hobby, index) => (
-          <button
-            className="hobby-card"
-            key={hobby.name}
-            data-hobby-reveal
-            style={{ "--hobby-delay": `${index * 80}ms` }}
-            type="button"
-            onClick={() => setSelectedHobby({ ...hobby, title: hobby.name, number: `${String(index + 1).padStart(2, "0")} / 06`, imageAlt: `${hobby.name} placeholder illustration` })}
-            aria-haspopup="dialog"
-            aria-label={`View details about ${hobby.name}`}
-          >
-            <img src={hobby.image} alt="" loading="lazy" />
-            <span className="hobby-card__shade" aria-hidden="true" />
-            <span className="hobby-card__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-            <span className="hobby-card__title">{hobby.name}</span>
-            <span className="hobby-card__hint">View details <span aria-hidden="true">↗</span></span>
-          </button>
+          <Reveal key={hobby.name} delay={index * 0.07} distance={24} amount={0.12}>
+            <TiltCard
+              className="hobby-card"
+              type="button"
+              onClick={() => setSelectedHobby({
+                ...hobby,
+                title: hobby.name,
+                number: `${String(index + 1).padStart(2, "0")} / 06`,
+                layoutId: `hobby-${hobby.name}`,
+                photos: hobbyGalleryData[hobby.name],
+              })}
+              aria-haspopup="dialog"
+              aria-label={`View details about ${hobby.name}`}
+            >
+              <motion.img layoutId={`hobby-${hobby.name}`} src={hobby.image} alt="" loading="lazy" />
+              <span className="hobby-card__shade" aria-hidden="true" />
+              <span className="hobby-card__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <span className="hobby-card__title">{hobby.name}</span>
+              <span className="hobby-card__hint">View details <span aria-hidden="true">↗</span></span>
+            </TiltCard>
+          </Reveal>
         ))}
       </div>
 

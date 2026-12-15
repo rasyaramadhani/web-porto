@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { FolderOpen, Grid2X2, List, Search, X } from "lucide-react";
 import ExplorerSidebar from "./ExplorerSidebar";
 import ProjectDetails from "./ProjectDetails";
 import ProjectFolder from "./ProjectFolder";
 import { projectCategories, projects } from "./projectsData";
+import Reveal from "../motion/Reveal";
 import "./ProjectsExplorer.css";
 
 function ProjectsExplorer() {
@@ -12,6 +14,7 @@ function ProjectsExplorer() {
   const [view, setView] = useState("grid");
   const [openProject, setOpenProject] = useState(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   const visibleProjects = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
@@ -31,16 +34,16 @@ function ProjectsExplorer() {
   return (
     <section className="projects-explorer-section" id="projects" aria-labelledby="projects-heading">
       <div className="projects-explorer-container">
-        <header className="projects-explorer-header">
+        <Reveal as="header" className="projects-explorer-header" distance={24}>
           <div>
             <p className="projects-explorer-eyebrow">PROJECTS</p>
             <h2 id="projects-heading">PROJECT EXPLORER</h2>
             <p>Explore my learning journey and projects.</p>
           </div>
           <div className="projects-explorer-header__status"><span /> Personal workspace</div>
-        </header>
+        </Reveal>
 
-        <div className="explorer-window">
+        <Reveal className="explorer-window" delay={0.08} distance={28} amount={0.08}>
           <ExplorerSidebar
             categories={projectCategories}
             activeCategory={activeCategory}
@@ -72,10 +75,26 @@ function ProjectsExplorer() {
               </div>
             </div>
 
-            {openProject ? (
-              <ProjectDetails project={openProject} onBack={() => setOpenProject(null)} />
-            ) : (
-              <div className="explorer-content">
+            <AnimatePresence mode="sync" initial={false}>
+              {openProject ? (
+                <motion.div
+                  key={`details-${openProject.id}`}
+                  initial={reducedMotion ? false : { opacity: 0, x: 18 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: -18 }}
+                  transition={{ duration: reducedMotion ? 0 : 0.32, ease: "easeOut" }}
+                >
+                  <ProjectDetails project={openProject} onBack={() => setOpenProject(null)} />
+                </motion.div>
+              ) : (
+                <motion.div
+                  className="explorer-content"
+                  key="project-list"
+                  initial={reducedMotion ? false : { opacity: 0, x: -18 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: 18 }}
+                  transition={{ duration: reducedMotion ? 0 : 0.32, ease: "easeOut" }}
+                >
                 <div className="explorer-content__heading">
                   <div>
                     <p className="explorer-content__eyebrow">{activeCategory === "home" || activeCategory === "all" ? "ALL PROJECTS" : projectCategories.find((category) => category.id === activeCategory)?.label.toUpperCase()}</p>
@@ -95,10 +114,11 @@ function ProjectsExplorer() {
                     <p>Projects in this category have not been added.</p>
                   </div>
                 )}
-              </div>
-            )}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

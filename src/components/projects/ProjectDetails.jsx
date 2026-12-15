@@ -1,18 +1,20 @@
 import { ArrowLeft, BookOpen, FileText, FolderOpen } from "lucide-react";
+import { motion } from "motion/react";
 import LearningTimeline from "./LearningTimeline";
+import Magnetic from "../motion/Magnetic";
 
 function ProjectDetails({ project, onBack }) {
   return (
     <article className="project-details" aria-labelledby="project-details-title">
       <div className="project-details__topbar">
-        <button className="explorer-back-button" type="button" onClick={onBack}>
+        <Magnetic as="button" className="explorer-back-button" type="button" onClick={onBack} strength={6}>
           <ArrowLeft size={16} aria-hidden="true" /> Back to projects
-        </button>
+        </Magnetic>
         <span className="project-details__path"><FolderOpen size={15} aria-hidden="true" /> {project.folderName}</span>
       </div>
 
       <header className="project-detail__hero">
-        <span className="project-detail__hero-icon" aria-hidden="true"><FolderOpen size={32} strokeWidth={1.4} /></span>
+        <motion.span className="project-detail__hero-icon" layoutId={`project-icon-${project.id}`} aria-hidden="true"><FolderOpen size={32} strokeWidth={1.4} /></motion.span>
         <div>
           <p className="project-detail__eyebrow">{project.category}</p>
           <h2 id="project-details-title">{project.title}</h2>

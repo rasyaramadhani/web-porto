@@ -6,8 +6,11 @@ import {
   Sparkles,
   UserRound,
 } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
 import ProfilePhotoStack from "./ProfilePhotoStack";
 import MyHobbies from "./MyHobbies";
+import Reveal from "./motion/Reveal";
 
 const personalInfo = [
   { label: "Name", value: "RASYA RAMADHANI", icon: UserRound },
@@ -52,23 +55,32 @@ function PersonalInfoCard() {
 }
 
 function AboutMe() {
+  const sectionRef = useRef(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const ambientY = useTransform(scrollYProgress, [0, 1], [0, reducedMotion ? 0 : 42]);
+  const ambientYReverse = useTransform(scrollYProgress, [0, 1], [0, reducedMotion ? 0 : -30]);
+
   return (
-    <section id="about-me" className="about-section" aria-labelledby="about-heading">
-      <div className="ambient ambient-one" aria-hidden="true" />
-      <div className="ambient ambient-two" aria-hidden="true" />
+    <section id="about-me" className="about-section" aria-labelledby="about-heading" ref={sectionRef}>
+      <motion.div className="ambient ambient-one" style={{ y: ambientY }} aria-hidden="true" />
+      <motion.div className="ambient ambient-two" style={{ y: ambientYReverse }} aria-hidden="true" />
 
       <div className="about-container">
-        <header className="section-header">
+        <Reveal as="header" className="section-header" distance={24}>
           <SectionEyebrow>ABOUT ME</SectionEyebrow>
           <h1 id="about-heading">Get to Know Me Better</h1>
           <p>
             A glimpse into my journey, interests, and the purpose behind the
             technology I create.
           </p>
-        </header>
+        </Reveal>
 
         <div className="profile-layout">
-          <div className="profile-visual">
+          <Reveal className="profile-visual" delay={0.08} distance={28}>
             <div className="profile-frame">
               <ProfilePhotoStack />
             </div>
@@ -76,9 +88,9 @@ function AboutMe() {
               <span aria-hidden="true" />
               Open to learning &amp; collaboration
             </div>
-          </div>
+          </Reveal>
 
-          <article className="profile-content">
+          <Reveal as="article" className="profile-content" delay={0.16} distance={28}>
             <p className="intro-label">Hello, I&apos;m</p>
             <h2>RASYA RAMADHANI</h2>
             <p className="profession">
@@ -103,13 +115,15 @@ function AboutMe() {
                 membangun solusi digital yang bermanfaat melalui teknologi.
               </p>
             </div>
-          </article>
+          </Reveal>
         </div>
 
         <div className="details-grid">
-          <PersonalInfoCard />
+          <Reveal amount={0.2}>
+            <PersonalInfoCard />
+          </Reveal>
 
-          <article className="journey-card">
+          <Reveal as="article" className="journey-card" delay={0.08} amount={0.2}>
             <SectionEyebrow>MY JOURNEY</SectionEyebrow>
             <h2>Curious by nature. Driven by progress.</h2>
             <p>
@@ -123,18 +137,18 @@ function AboutMe() {
               Saat ini, saya fokus membangun fondasi yang kuat melalui proyek
               nyata, eksplorasi teknologi baru, dan proses belajar yang konsisten.
             </p>
-          </article>
+          </Reveal>
         </div>
 
         <MyHobbies />
 
-        <blockquote className="personal-statement">
+        <Reveal as="blockquote" className="personal-statement" distance={14}>
           <Sparkles size={24} strokeWidth={1.7} aria-hidden="true" />
           <p>
             “Learning every day, building with purpose, and growing through
             technology.”
           </p>
-        </blockquote>
+        </Reveal>
       </div>
     </section>
   );

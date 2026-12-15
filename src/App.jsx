@@ -1,5 +1,6 @@
 import AboutMe from "./components/AboutMe";
 import { useEffect, useState } from "react";
+import { LayoutGroup } from "motion/react";
 import WelcomeIntro from "./components/WelcomeIntro";
 import Navbar from "./components/Navbar";
 import MyExperiences from "./components/MyExperiences";
@@ -27,7 +28,7 @@ function App() {
   }, [showIntro]);
 
   return (
-    <>
+    <LayoutGroup>
       {showIntro && <WelcomeIntro onComplete={() => setShowIntro(false)} />}
       <Navbar />
       <main id="home" className={showIntro ? "portfolio-main portfolio-main--waiting" : "portfolio-main portfolio-main--visible"}>
@@ -35,7 +36,7 @@ function App() {
         <MyExperiences />
         <ProjectsExplorer />
       </main>
-    </>
+    </LayoutGroup>
   );
 }
 
