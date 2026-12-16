@@ -101,11 +101,7 @@
 }
 .background-toggle:is(:hover, :focus-visible) span { opacity: 1; }
 
-@media (max-width: 860px) {
-  .site-navbar__inner:has(.background-toggle) { gap: 12px; }
-}
 @media (max-width: 760px) {
-  .background-toggle { margin-left: auto; }
   .portfolio-sky { --aurora-opacity: .68; }
 }
 @media (hover: none), (max-width: 760px) {
