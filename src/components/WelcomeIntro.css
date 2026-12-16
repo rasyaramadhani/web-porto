@@ -78,7 +78,7 @@
 }
 
 .welcome-intro__name {
-  margin: 22px 0 16px;
+  margin: 22px -0.25em 16px;
   font-family: var(--font-display);
   font-size: clamp(4.5rem, 18vw, 10.5rem);
   font-weight: 600;

@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import PhotoGallery from "./PhotoGallery";
 import "./DetailFlipModal.css";
 
 const EXIT_DURATION = 760;
 
-function DetailFlipModal({ open, item, onClose }) {
+function DetailFlipModal({ open, item, onClose, opener, children }) {
   const [isMounted, setIsMounted] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const dialogRef = useRef(null);
@@ -17,12 +17,35 @@ function DetailFlipModal({ open, item, onClose }) {
   useEffect(() => {
     if (!open || !item) return undefined;
 
-    openerRef.current = document.activeElement;
+    openerRef.current = opener ?? document.activeElement;
     isClosingRef.current = false;
     setIsClosing(false);
     setIsMounted(true);
 
-  }, [open, item]);
+  }, [open, item, opener]);
+
+  useLayoutEffect(() => {
+    if (!isMounted || !opener) return;
+    const root = document.documentElement;
+    const { scrollbarGutter, overflowY } = root.style;
+    if (root.clientWidth < window.innerWidth) root.style.scrollbarGutter = "stable";
+    root.style.overflowY = "hidden";
+    return () => {
+      root.style.overflowY = overflowY;
+      root.style.scrollbarGutter = scrollbarGutter;
+    };
+  }, [isMounted, opener]);
+
+  useLayoutEffect(() => {
+    if (!isMounted || !opener) return;
+    // Re-measure the actual icon on exit, including any responsive layout changes.
+    const source = (opener.querySelector("svg") ?? opener).getBoundingClientRect();
+    const panel = dialogRef.current;
+    const frame = panel.parentElement.getBoundingClientRect();
+    panel.style.setProperty("--origin-x", source.left + source.width / 2 - frame.left - frame.width / 2 + "px");
+    panel.style.setProperty("--origin-y", source.top + source.height / 2 - frame.top - frame.height / 2 + "px");
+    panel.style.setProperty("--origin-scale", source.width / panel.offsetWidth);
+  }, [isMounted, isClosing, opener]);
 
   useEffect(() => {
     if (isMounted) closeButtonRef.current?.focus();
@@ -54,7 +77,7 @@ function DetailFlipModal({ open, item, onClose }) {
     setIsMounted(false);
     setIsClosing(false);
     onClose?.();
-    window.requestAnimationFrame(() => openerRef.current?.focus?.());
+    window.requestAnimationFrame(() => openerRef.current?.focus?.({ preventScroll: Boolean(opener) }));
   }
 
   function startClose() {
@@ -96,7 +119,7 @@ function DetailFlipModal({ open, item, onClose }) {
 
   return createPortal(
     <div
-      className={`detail-modal${isClosing ? " detail-modal--closing" : ""}`}
+      className={`detail-modal${opener ? " detail-modal--anchored" : ""}${isClosing ? " detail-modal--closing" : ""}`}
       onClick={startClose}
     >
       <section
@@ -108,7 +131,7 @@ function DetailFlipModal({ open, item, onClose }) {
         onClick={(event) => event.stopPropagation()}
         onAnimationEnd={handlePanelAnimationEnd}
       >
-        <PhotoGallery photos={item.photos || []} item={item} />
+        {children ?? <PhotoGallery photos={item.photos || []} item={item} />}
         <button
           className="detail-modal__close"
           type="button"

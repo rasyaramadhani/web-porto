@@ -34,38 +34,24 @@ function Navbar() {
       Object.fromEntries(navigation.map(({ id }) => [id, Boolean(document.getElementById(id))])),
     );
 
-    setIsScrolled(window.scrollY > 12);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (window.scrollY < 80) {
-          setActiveSection("home");
-          return;
-        }
-
-        const visibleSections = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-
-        if (visibleSections[0]) setActiveSection(visibleSections[0].target.id);
-      },
-      { rootMargin: "-22% 0px -62% 0px", threshold: 0 },
-    );
-
-    availableSections.forEach((section) => observer.observe(section));
-
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 12);
-      if (window.scrollY < 80) {
-        setActiveSection("home");
-      } else if (availableSections.length === 1) {
-        setActiveSection(availableSections[0].id);
-      }
+      // Anchor jumps can cross multiple sections in a single frame.
+      const marker = Math.max(96, window.innerHeight * 0.3);
+      const current = availableSections.findLast((section) => section.getBoundingClientRect().top <= marker);
+      // Home and About share the same start position in main.
+      const atHome = current?.id === "about-me" &&
+        current.getBoundingClientRect().top >= -1 && window.location.hash !== "#about-me";
+      setActiveSection(atHome ? "home" : current?.id ?? "home");
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    window.addEventListener("hashchange", handleScroll);
 
     return () => {
-      observer.disconnect();
+      window.removeEventListener("resize", handleScroll);
+      window.removeEventListener("hashchange", handleScroll);
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);

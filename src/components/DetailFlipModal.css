@@ -228,3 +228,46 @@
   .photo-gallery__navigation button,
   .photo-gallery__thumbnail { transition-duration: 1ms !important; animation-duration: 1ms !important; }
 }
+
+/* Optional trigger-relative flip for panels opened from an icon. */
+.detail-modal--anchored {
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.detail-modal--anchored .detail-modal__panel {
+  width: min(490px, 100%);
+  transform-origin: center;
+  animation-name: detail-origin-flip;
+}
+
+.detail-modal--anchored .detail-modal__panel--closing {
+  animation-name: detail-origin-return;
+}
+
+@keyframes detail-origin-flip {
+  from {
+    opacity: .35;
+    transform: translate(var(--origin-x), var(--origin-y)) perspective(1500px) rotateY(-76deg) scale(var(--origin-scale));
+  }
+  to { opacity: 1; transform: translate(0, 0) perspective(1500px) rotateY(0) scale(1); }
+}
+
+@keyframes detail-origin-return {
+  from { opacity: 1; transform: translate(0, 0) perspective(1500px) rotateY(0) scale(1); }
+  to {
+    opacity: .35;
+    transform: translate(var(--origin-x), var(--origin-y)) perspective(1500px) rotateY(76deg) scale(var(--origin-scale));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-modal.detail-modal--anchored,
+  .detail-modal--anchored .detail-modal__panel {
+    animation: detail-backdrop-in 150ms ease both !important;
+  }
+  .detail-modal--anchored.detail-modal--closing,
+  .detail-modal--anchored .detail-modal__panel--closing {
+    animation: detail-backdrop-out 150ms ease both !important;
+  }
+}
