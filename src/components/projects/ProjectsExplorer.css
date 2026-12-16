@@ -2,11 +2,7 @@
   position: relative;
   overflow: hidden;
   padding: 112px 24px 128px;
-  border-top: 1px solid rgba(var(--rgb-sand), 0.1);
-  background:
-    radial-gradient(circle at 10% 14%, rgba(var(--rgb-primary), 0.15), transparent 28%),
-    radial-gradient(circle at 94% 76%, rgba(var(--rgb-champagne), 0.06), transparent 30%),
-    var(--color-background);
+  background: rgba(var(--rgb-background), .6);
   scroll-margin-top: 104px;
 }
 

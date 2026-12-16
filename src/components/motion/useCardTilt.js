@@ -6,7 +6,7 @@ const springOptions = {
   mass: 0.45,
 };
 
-function useCardTilt({ maxTilt = 7, maxLift = 5 } = {}) {
+function useCardTilt({ maxTilt = 7, maxLift = 5, onPosition } = {}) {
   const reducedMotion = useReducedMotion();
   const rotateXValue = useMotionValue(0);
   const rotateYValue = useMotionValue(0);
@@ -19,8 +19,9 @@ function useCardTilt({ maxTilt = 7, maxLift = 5 } = {}) {
     if (reducedMotion || event.pointerType === "touch") return;
 
     const bounds = event.currentTarget.getBoundingClientRect();
-    const relativeX = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const relativeY = (event.clientY - bounds.top) / bounds.height - 0.5;
+    const relativeX = Math.max(-0.5, Math.min(0.5, (event.clientX - bounds.left) / bounds.width - 0.5));
+    const relativeY = Math.max(-0.5, Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5));
+    onPosition?.(event.currentTarget, relativeX, relativeY);
 
     rotateXValue.set(relativeY * -maxTilt);
     rotateYValue.set(relativeX * maxTilt);

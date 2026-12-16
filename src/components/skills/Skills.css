@@ -1,11 +1,7 @@
 .skills {
   padding: 112px 24px 120px;
   scroll-margin-top: 80px;
-  border-top: 1px solid rgba(var(--rgb-sand), .1);
-  background:
-    radial-gradient(ellipse at 21% 60%, rgba(var(--rgb-burgundy), .19), transparent 44%),
-    radial-gradient(circle at 90% 28%, rgba(var(--rgb-champagne), .06), transparent 26%),
-    var(--color-background);
+  background: linear-gradient(rgba(var(--rgb-background), .32), rgba(var(--rgb-background), .6) 32%, rgba(var(--rgb-background), .6));
 }
 
 .skills-header {

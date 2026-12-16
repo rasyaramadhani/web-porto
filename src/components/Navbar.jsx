@@ -12,7 +12,7 @@ const navigation = [
   { label: "Contact", id: "contact" },
 ];
 
-function Navbar() {
+function Navbar({ children }) {
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [availableTargets, setAvailableTargets] = useState({});
@@ -68,6 +68,7 @@ function Navbar() {
           RASYA<span>.</span>
         </Magnetic>
 
+        {children}
         <button
           className={`site-navbar__toggle${menuOpen ? " site-navbar__toggle--open" : ""}`}
           type="button"

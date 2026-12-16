@@ -16,4 +16,8 @@ Thumbs.db
 # VS Code
 .vscode/
 
+# Local design prototypes
+design-reference/
+design/Rasya-Preview.html
+
 
