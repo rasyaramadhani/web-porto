@@ -25,7 +25,7 @@ export default function HomeSection({ ready, navigate }) {
             <a href="#contact" onClick={follow}>Contact Me <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
-        <InteractiveIDCard />
+        <InteractiveIDCard ready={ready} />
       </div>
     </section>
   );
