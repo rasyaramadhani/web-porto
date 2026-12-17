@@ -37,11 +37,12 @@ function ExplorerSidebar({ categories, activeCategory, onCategoryChange, collaps
                   className={`explorer-sidebar__item${isActive ? " explorer-sidebar__item--active" : ""}`}
                   type="button"
                   onClick={() => onCategoryChange(category.id)}
+                  aria-label={category.label}
                   aria-current={isActive ? "page" : undefined}
                   title={collapsed ? category.label : undefined}
                 >
                   <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
-                  {!collapsed && <span>{category.label}</span>}
+                  <span>{category.label}</span>
                 </button>
               </li>
             );
@@ -49,11 +50,6 @@ function ExplorerSidebar({ categories, activeCategory, onCategoryChange, collaps
         </ul>
       </nav>
 
-      {!collapsed && (
-        <p className="explorer-sidebar__note">
-          Categories without projects remain empty until new work is added.
-        </p>
-      )}
     </aside>
   );
 }

@@ -2,7 +2,6 @@ import {
   BookOpen,
   Braces,
   GraduationCap,
-  MapPin,
   Sparkles,
   UserRound,
 } from "lucide-react";
@@ -14,10 +13,9 @@ import Reveal from "./motion/Reveal";
 
 const personalInfo = [
   { label: "Name", value: "RASYA RAMADHANI", icon: UserRound },
-  { label: "Education", value: "Not provided", icon: GraduationCap },
+  { label: "Education", value: "Indramayu State Polytechnic", icon: GraduationCap },
   { label: "Major", value: "Informatics Engineering", icon: BookOpen },
   { label: "Current Focus", value: "Full-stack development", icon: Braces },
-  { label: "Location", value: "Not provided", icon: MapPin },
 ];
 
 function SectionEyebrow({ children }) {
@@ -72,11 +70,8 @@ function AboutMe() {
       <div className="about-container">
         <Reveal as="header" className="section-header" distance={24}>
           <SectionEyebrow>ABOUT ME</SectionEyebrow>
-          <h1 id="about-heading">Get to Know Me Better</h1>
-          <p>
-            A glimpse into my journey, interests, and the purpose behind the
-            technology I create.
-          </p>
+          <h1 id="about-heading">Rasya Ramadhani</h1>
+          <p>Informatics Engineering student at Indramayu State Polytechnic</p>
         </Reveal>
 
         <div className="profile-layout">
@@ -91,28 +86,17 @@ function AboutMe() {
           </Reveal>
 
           <Reveal as="article" className="profile-content" delay={0.16} distance={28}>
-            <p className="intro-label">Hello, I&apos;m</p>
-            <h2>RASYA RAMADHANI</h2>
-            <p className="profession">
-              Informatics Engineering Student
-              <span aria-hidden="true">|</span>
-              Aspiring Web Developer
-            </p>
-
+            <p className="intro-label">What I’m learning</p>
+            <h2>Web development</h2>
             <div className="description">
               <p>
-                Halo! Saya seorang mahasiswa Teknik Informatika yang memiliki
-                ketertarikan besar terhadap teknologi, pemrograman, dan
-                pengembangan website.
+                I’m learning how a website works from the interface you see
+                to the database that stores its information.
               </p>
               <p>
-                Saat ini saya sedang memperdalam kemampuan dalam frontend
-                development, backend development, database management, dan
-                software engineering.
-              </p>
-              <p>
-                Saya senang mempelajari hal baru, memecahkan masalah, serta
-                membangun solusi digital yang bermanfaat melalui teknologi.
+                My current focus is full-stack development. I’m studying how
+                frontend code communicates with a backend and how to organize
+                the data an application needs.
               </p>
             </div>
           </Reveal>
@@ -125,17 +109,14 @@ function AboutMe() {
 
           <Reveal as="article" className="journey-card" delay={0.08} amount={0.2}>
             <SectionEyebrow>MY JOURNEY</SectionEyebrow>
-            <h2>Curious by nature. Driven by progress.</h2>
+            <h2>Reading technical English</h2>
             <p>
-              Perjalanan saya di dunia teknologi dimulai dari rasa penasaran
-              tentang bagaimana aplikasi bekerja. Dari belajar dasar
-              pemrograman hingga membangun antarmuka dan sistem, setiap tahap
-              membantu saya memahami bahwa teknologi terbaik lahir dari
-              kombinasi logika, kreativitas, dan kemauan untuk terus belajar.
+              In my English course, I kept notes on technical vocabulary and
+              how to find the main idea in a text.
             </p>
             <p>
-              Saat ini, saya fokus membangun fondasi yang kuat melalui proyek
-              nyata, eksplorasi teknologi baru, dan proses belajar yang konsisten.
+              My English Learning Timeline in the Projects section collects
+              those notes and reflections from 16 classes.
             </p>
           </Reveal>
         </div>

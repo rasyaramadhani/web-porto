@@ -36,7 +36,7 @@ function LiquidMenu({ enabled, active, navigate, stop, reduced }) {
           </a>
         ) : (
           <span key={id} className="site-navbar__link" role="link" aria-disabled="true"
-            title={`${label} section belum tersedia`}>
+            title={`${label} section unavailable`}>
             {content}
           </span>
         );

@@ -32,19 +32,6 @@ export const hobbyGalleryData = {
       id: "traveling-main",
       image: "/images/hobbies/traveling.svg",
       title: "Traveling visual",
-      description: "Gambar utama yang mewakili minat menjelajah tempat baru dan menemukan sudut pandang berbeda.",
-    },
-    {
-      id: "traveling-photo-2",
-      image: galleryPlaceholder,
-      title: "Foto traveling 02",
-      description: "Slot untuk foto perjalanan yang sudah terverifikasi dan terkait dengan kategori traveling.",
-    },
-    {
-      id: "traveling-photo-3",
-      image: galleryPlaceholder,
-      title: "Foto traveling 03",
-      description: "Slot untuk dokumentasi perjalanan tambahan tanpa mencampurkannya dengan kategori lain.",
     },
   ],
   Photography: [
@@ -60,19 +47,6 @@ export const hobbyGalleryData = {
       id: "badminton-main",
       image: "/images/hobbies/badminton.svg",
       title: "Badminton visual",
-      description: "Gambar utama yang mewakili minat pada badminton, ketepatan timing, dan permainan yang fokus.",
-    },
-    {
-      id: "badminton-photo-2",
-      image: galleryPlaceholder,
-      title: "Foto badminton 02",
-      description: "Slot untuk foto badminton yang sudah terverifikasi dari latihan atau pertandingan.",
-    },
-    {
-      id: "badminton-photo-3",
-      image: galleryPlaceholder,
-      title: "Foto badminton 03",
-      description: "Slot untuk dokumentasi badminton tambahan yang tetap terpisah dari hobby lainnya.",
     },
   ],
   Running: [
@@ -80,19 +54,6 @@ export const hobbyGalleryData = {
       id: "running-main",
       image: "/images/hobbies/running.svg",
       title: "Running visual",
-      description: "Gambar utama yang mewakili ketertarikan pada lari dan ritme gerakan yang konsisten.",
-    },
-    {
-      id: "running-photo-2",
-      image: galleryPlaceholder,
-      title: "Foto running 02",
-      description: "Slot untuk foto lari yang sudah terverifikasi dari kegiatan atau rute tertentu.",
-    },
-    {
-      id: "running-photo-3",
-      image: galleryPlaceholder,
-      title: "Foto running 03",
-      description: "Slot untuk dokumentasi running tambahan yang dapat diperbarui dengan foto asli.",
     },
   ],
 };

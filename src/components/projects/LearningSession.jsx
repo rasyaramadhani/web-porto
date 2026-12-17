@@ -22,7 +22,7 @@ function LearningSession({ session, isOpen, onToggle }) {
           <dl>
             <div><dt>Ringkasan materi</dt><dd>{session.summary}</dd></div>
             <div>
-              <dt>Learning objectives</dt>
+              <dt>Tujuan pembelajaran</dt>
               <dd>
                 {Array.isArray(session.objectives) ? (
                   <ul>{session.objectives.map((objective) => <li key={objective}>{objective}</li>)}</ul>

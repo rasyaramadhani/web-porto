@@ -98,13 +98,6 @@
   line-height: 1.6;
 }
 
-.welcome-intro__tagline {
-  margin-top: 28px;
-  color: var(--color-muted);
-  font-size: clamp(0.88rem, 2vw, 1rem);
-  letter-spacing: 0.025em;
-}
-
 .welcome-intro__footer {
   position: absolute;
   right: max(24px, env(safe-area-inset-right));
@@ -192,11 +185,6 @@
     letter-spacing: 0.1em;
   }
 
-  .welcome-intro__tagline {
-    margin-top: 22px;
-    font-size: 0.82rem;
-  }
-
   .welcome-intro__content {
     border-radius: 22px;
   }
@@ -215,7 +203,6 @@
   .welcome-intro__eyebrow,
   .welcome-intro__name,
   .welcome-intro__role,
-  .welcome-intro__tagline,
   .welcome-intro__glow,
   .welcome-intro__progress span,
   .portfolio-main--visible {

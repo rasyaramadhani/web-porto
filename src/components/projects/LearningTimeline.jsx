@@ -11,16 +11,16 @@ function LearningTimeline({ sessions }) {
   );
 
   return (
-    <section className="learning-timeline" aria-labelledby="learning-timeline-title">
+    <section lang="id" className="learning-timeline" aria-labelledby="learning-timeline-title">
       <div className="project-detail__section-heading">
         <div>
-          <p className="project-detail__eyebrow">LEARNING TIMELINE</p>
-          <h3 id="learning-timeline-title">16 pertemuan</h3>
+          <p className="project-detail__eyebrow">CATATAN KULIAH</p>
+          <h3 id="learning-timeline-title">{sessions.length} pertemuan</h3>
         </div>
-        <span className="project-detail__section-count">{filteredSessions.length} shown</span>
+        <span className="project-detail__section-count">{filteredSessions.length} ditampilkan</span>
       </div>
 
-      <div className="timeline-filters" aria-label="Filter learning sessions">
+      <div className="timeline-filters" aria-label="Filter pertemuan">
         {sessionCategories.map((category) => (
           <button
             className={`timeline-filter${activeFilter === category ? " timeline-filter--active" : ""}`}

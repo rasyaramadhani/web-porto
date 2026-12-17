@@ -1,5 +1,4 @@
 export const projectCategories = [
-  { id: "home", label: "Home", icon: "home" },
   { id: "all", label: "All Projects", icon: "home" },
   { id: "learning-journey", label: "Learning Journey", icon: "book" },
   { id: "web-development", label: "Web Development", icon: "code" },
@@ -148,11 +147,11 @@ export const projects = [
   {
     id: "english-learning-timeline",
     folderName: "01 - English Learning Timeline",
-    title: "English Learning Timeline 1",
+    title: "English Learning Timeline",
     category: "Learning Journey",
     categoryId: "learning-journey",
     description: "A semester-long learning journey exploring English language skills for Information Technology students.",
-    overview: "A semester-long learning journey exploring English language skills for Information Technology students.",
+    overview: "I documented 16 English classes, from sentence structure to reading technical manuals. Each entry includes my learning goals and reflections.",
     materials: "Portofolio merangkum grammar, kosakata, struktur kalimat, pemahaman bacaan, komunikasi, dan penerapan bahasa Inggris dalam TI. Takeaway utama saya: bahasa Inggris bukan hanya mata pelajaran kelas, tetapi alat untuk memahami teknologi, melindungi informasi, berbagi gagasan, dan terus belajar.",
     outcomes: "Saya dapat menjelaskan grammar dan tenses dasar, mengenali pola kalimat, memahami perubahan fokus pada voice, membaca teks teknis secara strategis, menggunakan kosakata TI dalam konteks, dan mengatur penjelasan tertulis. Saya ingin meningkatkan kepercayaan diri dalam pronunciation, spontaneous speaking, presentasi publik, dan tulisan teknis yang lebih panjang. Langkah saya: berlatih bahasa Inggris setiap hari, membaca satu artikel/manual TI singkat, menjaga glossary pribadi, mendengarkan dan mengulang klip podcast, serta menulis dan menyampaikan penjelasan singkat. Kemajuan saya bergantung pada latihan konsisten, refleksi, dan penerapan bahasa Inggris pada tugas TI nyata.",
     sessions: learningSessions,

@@ -190,7 +190,7 @@
   .site-navbar__nav {
     width: 100%;
     display: grid;
-    grid-template-columns: .94fr .94fr 1.28fr .9fr 1fr 1fr;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .site-navbar__link {
     flex-direction: column;

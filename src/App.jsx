@@ -4,9 +4,9 @@ import { LayoutGroup } from "motion/react";
 import WelcomeIntro from "./components/WelcomeIntro";
 import Navbar from "./components/Navbar";
 import InteractiveBackground, { BackgroundToggle } from "./components/background/InteractiveBackground";
-import MyExperiences from "./components/MyExperiences";
 import SkillsSection from "./components/skills/SkillsSection";
 import ProjectsExplorer from "./components/projects/ProjectsExplorer";
+import ContactSection from "./components/contact/ContactSection";
 
 const INTRO_SESSION_KEY = "rasya-portfolio-intro-seen";
 
@@ -55,9 +55,9 @@ function App() {
       </Navbar>
       <main id="home" className={showIntro ? "portfolio-main portfolio-main--waiting" : "portfolio-main portfolio-main--visible"}>
         <AboutMe />
-        <MyExperiences />
         <SkillsSection />
         <ProjectsExplorer />
+        <ContactSection />
       </main>
     </LayoutGroup>
   );

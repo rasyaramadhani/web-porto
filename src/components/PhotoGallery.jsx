@@ -22,7 +22,7 @@ function PhotoGallery({ photos, item }) {
   }, [activeIndex]);
 
   useEffect(() => {
-    if (!photos.length) return undefined;
+    if (photos.length < 2) return undefined;
 
     const handleKeyDown = (event) => {
       if (event.key === "ArrowLeft") {
@@ -92,7 +92,7 @@ function PhotoGallery({ photos, item }) {
           )}
         </div>
 
-        {(!activePhoto.zoomable || photos.length > 1) && (
+        {photos.length > 1 && (
           <>
             <div className="photo-gallery__navigation">
               <button
@@ -101,7 +101,7 @@ function PhotoGallery({ photos, item }) {
                   event.stopPropagation();
                   goPrevious();
                 }}
-                aria-label="Foto sebelumnya"
+                aria-label="Previous photo"
               >
                 <ChevronLeft aria-hidden="true" size={18} />
                 <span>Previous</span>
@@ -115,14 +115,14 @@ function PhotoGallery({ photos, item }) {
                   event.stopPropagation();
                   goNext();
                 }}
-                aria-label="Foto berikutnya"
+                aria-label="Next photo"
               >
                 <span>Next</span>
                 <ChevronRight aria-hidden="true" size={18} />
               </button>
             </div>
 
-            <div className="photo-gallery__thumbnails" aria-label="Pilih foto">
+            <div className="photo-gallery__thumbnails" aria-label="Choose a photo">
               {photos.map((photo, index) => (
                 <button
                   className={`photo-gallery__thumbnail${index === activeIndex ? " photo-gallery__thumbnail--active" : ""}`}
@@ -138,7 +138,7 @@ function PhotoGallery({ photos, item }) {
                   }}
                   aria-haspopup={photo.zoomable ? "dialog" : undefined}
                   aria-current={index === activeIndex ? "true" : undefined}
-                  aria-label={`Tampilkan foto ${index + 1}: ${photo.title}`}
+                  aria-label={`Show photo ${index + 1}: ${photo.title}`}
                 >
                   <img
                     src={photo.thumbnail ?? photo.image}
@@ -167,7 +167,7 @@ function PhotoGallery({ photos, item }) {
         <p className="photo-gallery__introduction">{item.description}</p>
         {item.period && <p className="photo-gallery__period">{item.period}</p>}
 
-        <div className="photo-gallery__photo-copy">
+        {activePhoto.zoomable && <div className="photo-gallery__photo-copy">
           <p className="photo-gallery__photo-label">Current photo</p>
           <h3>{activePhoto.title}</h3>
           {activePhoto.description && <p>{activePhoto.description}</p>}
@@ -176,7 +176,7 @@ function PhotoGallery({ photos, item }) {
               {[activePhoto.date, activePhoto.location].filter(Boolean).join(" · ")}
             </p>
           )}
-        </div>
+        </div>}
       </motion.div>
     </div>
   );

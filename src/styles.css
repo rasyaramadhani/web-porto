@@ -338,21 +338,6 @@ blockquote {
   line-height: 1.1;
 }
 
-.profession {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 15px;
-  color: var(--color-sand);
-  font-size: 0.96rem;
-  font-weight: 500;
-  line-height: 1.6;
-}
-
-.profession span {
-  color: var(--primary);
-}
-
 .description {
   display: grid;
   gap: 18px;
@@ -602,10 +587,6 @@ blockquote {
 
   .profile-content {
     text-align: center;
-  }
-
-  .profession {
-    justify-content: center;
   }
 
   .description {

@@ -5,10 +5,10 @@ import profilePhotoThree from "../../WhatsApp Image 2026-07-22 at 13.37.46.jpeg"
 import profilePhotoFour from "../../IMG_5962.JPEG";
 
 const photos = [
-  { src: "/images/portfolio/photo-1.jpg", alt: "Foto profil Rasya" },
-  { src: profilePhotoTwo, alt: "Foto profil Rasya" },
-  { src: profilePhotoThree, alt: "Foto profil Rasya" },
-  { src: profilePhotoFour, alt: "Foto profil Rasya" },
+  { src: "/images/portfolio/photo-1.jpg", alt: "Portrait of Rasya" },
+  { src: profilePhotoTwo, alt: "Portrait of Rasya" },
+  { src: profilePhotoThree, alt: "Portrait of Rasya" },
+  { src: profilePhotoFour, alt: "Portrait of Rasya" },
 ];
 
 const stackPositions = [
@@ -52,7 +52,7 @@ function ProfilePhotoStack() {
                   className="photo-stack__button"
                   type="button"
                   onClick={showNextPhoto}
-                  aria-label={`Foto ${activePhoto + 1} dari ${photos.length}. Klik untuk melihat foto berikutnya.`}
+                  aria-label={`Photo ${activePhoto + 1} of ${photos.length}. Show next photo.`}
                 >
                   <img src={photo.src} alt={photo.alt} draggable="false" />
                 </button>

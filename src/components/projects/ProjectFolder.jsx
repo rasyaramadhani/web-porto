@@ -1,17 +1,17 @@
-import { ChevronRight, Folder, FolderOpen } from "lucide-react";
+import { ChevronRight, Folder } from "lucide-react";
 import { motion } from "motion/react";
 
-function ProjectFolder({ project, view, isOpen, onOpen }) {
+function ProjectFolder({ project, view, autoFocus, onOpen }) {
   return (
     <button
-      className={`project-folder project-folder--${view}${isOpen ? " project-folder--open" : ""}`}
+      className={`project-folder project-folder--${view}`}
       type="button"
       onClick={onOpen}
-      aria-expanded={isOpen}
-      aria-label={`${isOpen ? "Close" : "Open"} ${project.folderName}`}
+      autoFocus={autoFocus}
+      aria-label={`Open ${project.folderName}`}
     >
       <motion.span className="project-folder__icon" layoutId={`project-icon-${project.id}`} aria-hidden="true">
-        {isOpen ? <FolderOpen size={38} strokeWidth={1.4} /> : <Folder size={38} strokeWidth={1.4} />}
+        <Folder size={38} strokeWidth={1.4} />
       </motion.span>
       <span className="project-folder__body">
         <span className="project-folder__name">{project.folderName}</span>

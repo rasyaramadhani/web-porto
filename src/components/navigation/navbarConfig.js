@@ -1,9 +1,8 @@
-import { House, User, Briefcase, Sparkles, Folder, Mail } from "lucide-react";
+import { House, User, Sparkles, Folder, Mail } from "lucide-react";
 
 export const links = [
   { label: "Home", id: "home", icon: House },
   { label: "About", id: "about-me", icon: User },
-  { label: "Experience", id: "experience", icon: Briefcase },
   { label: "Skills", id: "skills", icon: Sparkles },
   { label: "Projects", id: "projects", icon: Folder },
   { label: "Contact", id: "contact", icon: Mail },
