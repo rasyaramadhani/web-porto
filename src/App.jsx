@@ -1,5 +1,8 @@
+import HomeSection from "./components/home/HomeSection";
+import MyExperiences from "./components/MyExperiences";
+import MyHobbies from "./components/MyHobbies";
 import AboutMe from "./components/AboutMe";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LayoutGroup } from "motion/react";
 import WelcomeIntro from "./components/WelcomeIntro";
 import Navbar from "./components/Navbar";
@@ -11,6 +14,7 @@ import ContactSection from "./components/contact/ContactSection";
 const INTRO_SESSION_KEY = "rasya-portfolio-intro-seen";
 
 function App() {
+  const navigation = useRef(null);
   const [paused, setPaused] = useState(() => {
     try {
       return localStorage.getItem("rasya-background-paused") === "true";
@@ -50,11 +54,14 @@ function App() {
     <LayoutGroup>
       {showIntro && <WelcomeIntro onComplete={() => setShowIntro(false)} />}
       {!showIntro && <InteractiveBackground paused={paused} />}
-      <Navbar>
+      <Navbar navigationRef={navigation}>
         {!showIntro && <BackgroundToggle paused={paused} onToggle={toggleBackground} />}
       </Navbar>
-      <main id="home" className={showIntro ? "portfolio-main portfolio-main--waiting" : "portfolio-main portfolio-main--visible"}>
+      <main className={showIntro ? "portfolio-main portfolio-main--waiting" : "portfolio-main portfolio-main--visible"}>
+        <HomeSection ready={!showIntro} navigate={id => navigation.current(id)} />
         <AboutMe />
+        <MyExperiences />
+        <MyHobbies />
         <SkillsSection />
         <ProjectsExplorer />
         <ContactSection />

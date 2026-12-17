@@ -100,7 +100,6 @@ export default function useSectionNavigation(header, reduced) {
     stop();
     const from = window.scrollY;
     const range = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    // Home and About share the same start. Align the About heading with the glass.
     const anchor = id === "about-me" ? element.querySelector(".section-header") : element;
     const offset = header.current.offsetHeight;
     const top = anchor.getBoundingClientRect().top + from - offset;

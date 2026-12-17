@@ -1,6 +1,7 @@
 .hobbies-section {
   position: relative;
-  margin-top: 96px;
+  width: min(1180px, 92%);
+  margin: 0 auto 96px;
   padding-top: 72px;
   scroll-margin-top: 96px;
 }

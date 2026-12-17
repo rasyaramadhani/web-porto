@@ -1,45 +1,21 @@
 import { useState } from "react";
-import { motion } from "motion/react";
 import DetailFlipModal from "./DetailFlipModal";
 import Reveal from "./motion/Reveal";
 import TiltCard from "./motion/TiltCard";
 import "./MyExperiences.css";
-import { experienceGalleryData } from "../data/portfolioGalleryData";
+import { BookOpen, MessageSquare, Languages, NotebookPen } from "lucide-react";
+import { learningSessions } from "./projects/projectsData";
 
 const experiences = [
-  {
-    number: "01",
-    image: "/images/experiences/experience-1.svg",
-    title: "Experience Title 01",
-    category: "Category",
-    description: "Deskripsi pengalaman pertama belum ditambahkan. Tambahkan peran, konteks, dan hal yang Anda pelajari atau capai.",
-    period: "Period not provided",
-  },
-  {
-    number: "02",
-    image: "/images/experiences/experience-2.svg",
-    title: "Experience Title 02",
-    category: "Category",
-    description: "Deskripsi pengalaman kedua belum ditambahkan. Tambahkan peran, konteks, dan hal yang Anda pelajari atau capai.",
-    period: "Period not provided",
-  },
-  {
-    number: "03",
-    image: "/images/experiences/experience-3.svg",
-    title: "Experience Title 03",
-    category: "Category",
-    description: "Deskripsi pengalaman ketiga belum ditambahkan. Tambahkan peran, konteks, dan hal yang Anda pelajari atau capai.",
-    period: "Period not provided",
-  },
-  {
-    number: "04",
-    image: "/images/experiences/experience-4.svg",
-    title: "Experience Title 04",
-    category: "Category",
-    description: "Deskripsi pengalaman keempat belum ditambahkan. Tambahkan peran, konteks, dan hal yang Anda pelajari atau capai.",
-    period: "Period not provided",
-  },
-];
+  { session: 2, title: "Sentence structure", icon: NotebookPen },
+  { session: 6, title: "Reading technical texts", icon: BookOpen },
+  { session: 11, title: "Technical vocabulary", icon: Languages },
+  { session: 12, title: "Speaking and writing", icon: MessageSquare },
+].map(({ session, ...entry }, index) => ({
+  ...entry,
+  lesson: learningSessions.find(item => item.number === session),
+  number: String(index + 1).padStart(2, "0"),
+}));
 
 function MyExperiences() {
   const [selectedExperience, setSelectedExperience] = useState(null);
@@ -52,7 +28,7 @@ function MyExperiences() {
           <Reveal delay={0.08}><h2 id="experiences-heading">My Experiences</h2></Reveal>
           <Reveal delay={0.16}>
             <p className="experiences-subtitle">
-              A collection of moments, projects, and milestones along the way.
+              What I learned in my English for IT classes at Indramayu State Polytechnic.
             </p>
           </Reveal>
         </header>
@@ -63,20 +39,15 @@ function MyExperiences() {
               <TiltCard
                 className="experience-card__trigger"
                 type="button"
-                onClick={() => setSelectedExperience({
-                  ...experience,
-                  number: `${experience.number} / 04`,
-                  layoutId: `experience-${experience.number}`,
-                  photos: experienceGalleryData[experience.number],
-                })}
+                onClick={() => setSelectedExperience(experience)}
                 aria-haspopup="dialog"
                 aria-label={`View details for ${experience.number}: ${experience.title}`}
               >
-                <motion.img layoutId={`experience-${experience.number}`} src={experience.image} alt="" loading="lazy" />
+                <experience.icon className="experience-mark" size={52} strokeWidth={1.2} aria-hidden="true" />
                 <span className="experience-card__shade" aria-hidden="true" />
                 <span className="experience-card__number" aria-hidden="true">{experience.number}</span>
                 <span className="experience-card__front-info">
-                  <span className="experience-card__category">{experience.category}</span>
+                  <span className="experience-card__category">{experience.lesson.category}</span>
                   <span className="experience-card__title">{experience.title}</span>
                 </span>
                 <span className="experience-card__view">View details <span aria-hidden="true">↗</span></span>
@@ -85,11 +56,17 @@ function MyExperiences() {
           ))}
         </div>
       </div>
-      <DetailFlipModal
+      {selectedExperience && <DetailFlipModal
         open={Boolean(selectedExperience)}
         item={selectedExperience}
         onClose={() => setSelectedExperience(null)}
-      />
+      >
+        <div className="experience-notes" tabIndex={0}>
+          <h2 id="detail-modal-title">{selectedExperience.title}</h2>
+          <p lang="id">{selectedExperience.lesson.summary}</p>
+          <p lang="id">{selectedExperience.lesson.notes}</p>
+        </div>
+      </DetailFlipModal>}
     </section>
   );
 }

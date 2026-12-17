@@ -1,4 +1,4 @@
-import { useRef, useSyncExternalStore } from "react";
+import { useImperativeHandle, useRef, useSyncExternalStore } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import Magnetic from "./motion/Magnetic";
 import { links, navbarConfig as config } from "./navigation/navbarConfig";
@@ -45,10 +45,11 @@ function LiquidMenu({ enabled, active, navigate, stop, reduced }) {
   );
 }
 
-export default function Navbar({ children }) {
+export default function Navbar({ children, navigationRef }) {
   const header = useRef(null);
   const reduced = useSyncExternalStore(subscribeMotionPreference, () => motionPreference.matches);
   const navigation = useSectionNavigation(header, reduced);
+  useImperativeHandle(navigationRef, () => navigation.navigate, [navigation.navigate]);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
 

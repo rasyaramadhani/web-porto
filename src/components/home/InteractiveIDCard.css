@@ -1,0 +1,179 @@
+.pass-art {
+  --pivot: 50% 5.35%;
+  position: relative;
+  justify-self: center;
+  width: clamp(244px, min(29vw, 43svh), 356px);
+  aspect-ratio: .72;
+  margin: 28px 0 48px;
+  container-type: inline-size;
+  isolation: isolate;
+  transform-origin: var(--pivot);
+}
+.pass-art::before {
+  position: absolute;
+  content: "";
+  inset: -10%;
+  background: radial-gradient(ellipse, #d38b4a33, transparent 68%);
+  pointer-events: none;
+}
+
+/* The end of the hook and every rotation share the slot centre. */
+.pass-lanyard {
+  position: absolute;
+  z-index: 2;
+  width: 22%;
+  left: 39%;
+  bottom: calc(94.65% - 1cqw);
+  aspect-ratio: 80 / 104;
+  pointer-events: none;
+  filter: drop-shadow(1px 3px 2px #13060877);
+}
+.pass-lanyard svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pass-lanyard i {
+  position: absolute;
+  bottom: 83%;
+  height: 110vh;
+  width: 50%;
+  left: 25%;
+  transform-origin: bottom;
+  transform: rotate(-14deg);
+  background:
+    repeating-linear-gradient(38deg, #ffeac61f 0 .6px, transparent .8px 2px),
+    repeating-linear-gradient(-38deg, #13010b30 0 .7px, transparent 1px 2.6px),
+    linear-gradient(90deg, #360d1a, #a04b59 6%, #651529 12%, #892d42 32%, #6f1e36 72%, #481124 91%, #a45359 97%, #411221);
+  box-shadow: inset 0 0 2px #f9ca95aa;
+}
+.pass-lanyard i::before { content: ""; position: absolute; inset: 0 10%; border-inline: 1px dashed #f0bb817a; }
+.pass-lanyard i + i { transform: rotate(14deg); filter: brightness(.82); }
+
+.pass-art button { padding: 0; border: none; background: none; cursor: pointer; touch-action: manipulation; }
+.pass-button, .pass-tilt, .pass-turn, .pass-face {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 7cqw;
+  transform-origin: var(--pivot);
+  transform-style: preserve-3d;
+}
+.pass-button {
+  perspective: 1150px;
+  perspective-origin: var(--pivot);
+  transform: rotate(3deg);
+  transition: transform .85s cubic-bezier(.28,1.65,.45,1);
+}
+.pass-button:is([aria-pressed="true"], :hover, :focus-visible) { transform: rotate(0); }
+.pass-tilt { transform: rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg)); transition: transform .35s ease-out; }
+.pass-turn { transition: transform .88s cubic-bezier(.45,0,.17,1); }
+.pass-button[aria-pressed="true"] .pass-turn { transform: rotateY(180deg); }
+
+.pass-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  color: var(--color-ivory);
+  background: linear-gradient(135deg, #8a4753, #55212f 27%, #3a1d25 66%, #6b2c3b);
+  border: 1px solid #e8cba887;
+  box-shadow: var(--shade-x, 0px) 24px 44px #0c03065e, inset 0 1px 3px #fff4, inset 0 0 0 1.35cqw #fff1;
+  transform: translateZ(1px);
+  transition: box-shadow .35s;
+}
+.pass-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--shine-x, 18%) var(--shine-y, 0%), #fff1c132, transparent 55%),
+    linear-gradient(120deg, #fff1, transparent 34%);
+}
+.pass-slot {
+  position: absolute;
+  top: 4%;
+  left: 38%;
+  width: 24%;
+  height: 2.7%;
+  border-radius: 50px;
+  background: #201217;
+  box-shadow: 0 1px 1px #fceac994, inset 0 3px 4px #12080c;
+}
+.pass-heading, .pass-base {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  letter-spacing: .17em;
+  font: 600 3.1cqw/1.1 Arial, sans-serif;
+  text-transform: uppercase;
+  color: #efd4ad;
+}
+.pass-heading { top: 9%; }
+.pass-heading b { font: 700 7cqw/1 var(--font-display); letter-spacing: -.08em; }
+.pass-portrait { position: absolute; inset: 16.5% 6% 33%; border: 1px solid #efcc9e75; border-radius: 3.6cqw; overflow: hidden; }
+.pass-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 23%; }
+.pass-bio { position: absolute; top: 69%; left: 7%; right: 5%; display: grid; text-align: left; font-size: 4.05cqw; line-height: 1.4; }
+.pass-face strong { font: normal 9.2cqw/1.36 var(--font-display); letter-spacing: -.05em; color: #fff1d7; }
+.pass-base { bottom: 4.8%; border-top: 1px solid #ffecc04d; padding-top: 2.4cqw; }
+.pass-base span {
+  width: 45%;
+  height: 4cqw;
+  background: repeating-linear-gradient(90deg, #ebd0a6 0 1px, transparent 1px 3px, #ebd0a6 3px 6px, transparent 6px 7px, #ebd0a6 7px 8px, transparent 8px 11px);
+}
+.pass-back {
+  transform: rotateY(180deg) translateZ(1px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 13%;
+  font-size: 4.8cqw;
+}
+.pass-back svg { width: 62%; height: auto; aspect-ratio: 1; margin-bottom: 4cqw; }
+.pass-fine { font-size: 3.9cqw; margin-top: 5cqw; color: #edd1aa; }
+.pass-art .pass-tip {
+  position: absolute;
+  top: 104%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--color-sand);
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero[data-ready="true"] .pass-art { animation: pass-descend 1.65s .12s backwards; }
+  .home-hero[data-ready="true"] .pass-tip { animation: pass-hint .5s 1s backwards; }
+}
+@keyframes pass-descend {
+  0% { transform: translateY(calc(-65svh - 65%)) rotate(-8deg); opacity: 0; animation-timing-function: cubic-bezier(.38,.01,.6,1); }
+  46% { transform: translateY(2.6%) rotate(2deg); opacity: 1; animation-timing-function: ease-out; }
+  65% { transform: translateY(-.85%) rotate(-1.15deg); animation-timing-function: ease-in-out; }
+  84% { transform: translateY(.28%) rotate(.4deg); animation-timing-function: ease-in-out; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes pass-hint { from { opacity: 0; } }
+@media (max-width: 740px) {
+  .pass-art { grid-row: 1; width: clamp(175px, min(55vw, 30svh), 245px); margin: 35px 0 36px; }
+  .pass-lanyard i { transform: rotate(-18deg); }
+  .pass-lanyard i + i { transform: rotate(18deg); }
+  .pass-art .pass-tip { font-size: 12px; }
+}
+@media (max-width: 740px) and (max-height: 750px) {
+  .pass-art { width: 160px; margin: 22px 0 28px; }
+  .pass-art .pass-tip { top: 102%; }
+}
+@media (max-width: 740px) and (max-height: 650px) {
+  .pass-art { width: 134px; }
+  .pass-back svg { width: 68%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pass-button, .pass-turn, .pass-tilt, .pass-face { transition: none; }
+  .pass-button, .pass-tilt { transform: none; }
+}

@@ -31,6 +31,10 @@
   cursor: pointer;
 }
 
+.experience-mark { position: absolute; top: 29%; left: 50%; transform: translateX(-50%); color: var(--color-sand); }
+.experience-notes { max-height: 76svh; overflow: auto; padding: 76px clamp(22px, 5vw, 64px) 48px; line-height: 1.7; }
+.experience-notes h2 { font-family: var(--font-display); color: var(--color-sand); }
+.experience-notes p { margin-top: 16px; }
 .experience-card__trigger:focus-visible { outline: 3px solid var(--color-champagne); outline-offset: 4px; }
 .experience-card__trigger::before { position: absolute; z-index: 1; inset: 0; background: linear-gradient(145deg, rgba(var(--rgb-ivory), 0.12), transparent 32%); content: ""; pointer-events: none; }
 .experience-card__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--rgb-background), 0.13) 20%, rgba(var(--rgb-background), 0.84) 100%); }

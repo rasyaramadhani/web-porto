@@ -8,7 +8,6 @@ import {
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import ProfilePhotoStack from "./ProfilePhotoStack";
-import MyHobbies from "./MyHobbies";
 import Reveal from "./motion/Reveal";
 
 const personalInfo = [
@@ -70,7 +69,7 @@ function AboutMe() {
       <div className="about-container">
         <Reveal as="header" className="section-header" distance={24}>
           <SectionEyebrow>ABOUT ME</SectionEyebrow>
-          <h1 id="about-heading">Rasya Ramadhani</h1>
+          <h2 id="about-heading">Rasya Ramadhani</h2>
           <p>Informatics Engineering student at Indramayu State Polytechnic</p>
         </Reveal>
 
@@ -120,8 +119,6 @@ function AboutMe() {
             </p>
           </Reveal>
         </div>
-
-        <MyHobbies />
 
         <Reveal as="blockquote" className="personal-statement" distance={14}>
           <Sparkles size={24} strokeWidth={1.7} aria-hidden="true" />
