@@ -1,47 +1,31 @@
-import photographyPhoto from "../../i.JPEG";
-
 const galleryPlaceholder = "/images/gallery/photo-placeholder.svg";
+
+// The first photo in each album is also the card cover.
+function hobbyPhoto(id, title, alt, objectPosition = "center", hasThumbnail = true) {
+  const category = id.split("-")[0];
+  const path = `/images/hobbies/${category}/${id}`;
+  return {
+    id, title, alt, objectPosition,
+    image: `${path}.webp`,
+    thumbnail: hasThumbnail ? `${path}-thumb.webp` : undefined,
+    zoomable: true,
+  };
+}
 
 export const hobbyGalleryData = {
   Futsal: [
-    {
-      id: "futsal-main",
-      image: "/images/hobbies/futsal.svg",
-      title: "Futsal visual",
-      description: "Gambar utama yang mewakili minat pada futsal, cepatnya permainan, dan kerja sama tim.",
-    },
-    {
-      id: "futsal-photo-2",
-      image: galleryPlaceholder,
-      title: "Foto futsal 02",
-      description: "Slot untuk foto futsal yang sudah terverifikasi. Tambahkan momen permainan atau latihan di sini.",
-    },
-    {
-      id: "futsal-photo-3",
-      image: galleryPlaceholder,
-      title: "Foto futsal 03",
-      description: "Slot untuk foto futsal tambahan tanpa mengubah konteks atau cerita kategori ini.",
-    },
+    hobbyPhoto("futsal-01", "A shot on goal",
+      "A player in a blue number 9 jersey prepares to kick the ball toward the indoor goal.", "56% 50%", false),
   ],
   Hiking: [
-    {
-      id: "hiking-main",
-      image: "/images/hobbies/hiking.svg",
-      title: "Hiking visual",
-      description: "Gambar utama yang mewakili ketertarikan pada aktivitas outdoor dan perjalanan menuju alam terbuka.",
-    },
-    {
-      id: "hiking-photo-2",
-      image: galleryPlaceholder,
-      title: "Foto hiking 02",
-      description: "Slot untuk foto hiking yang sudah terverifikasi, seperti jalur atau pemandangan dari perjalanan.",
-    },
-    {
-      id: "hiking-photo-3",
-      image: galleryPlaceholder,
-      title: "Foto hiking 03",
-      description: "Slot untuk dokumentasi hiking tambahan yang dapat diganti ketika foto asli tersedia.",
-    },
+    hobbyPhoto("hiking-01", "Hillside portrait",
+      "A hiker in a red jacket and sunglasses stands with arms folded against a hazy hillside.", "50% 64%"),
+    hobbyPhoto("hiking-02", "Balancing on a boulder",
+      "A backpacker spreads both arms on a rock below a cloud-covered ridge.", "50% 54%"),
+    hobbyPhoto("hiking-03", "Above the ridge",
+      "A hiker holds an orange sign against a blue sky and a mountain ridge.", "50% 46%"),
+    hobbyPhoto("hiking-04", "Fields in the mist",
+      "Sunlight breaks through mist over green fields on a hillside."),
   ],
   Traveling: [
     {
@@ -64,24 +48,12 @@ export const hobbyGalleryData = {
     },
   ],
   Photography: [
-    {
-      id: "photography-main",
-      image: photographyPhoto,
-      title: "Momen fotografi tersedia",
-      description: "Foto yang sudah tersedia di project sebagai dokumentasi visual untuk kategori photography.",
-    },
-    {
-      id: "photography-photo-2",
-      image: galleryPlaceholder,
-      title: "Foto photography 02",
-      description: "Slot untuk foto fotografi yang sudah terverifikasi dan memiliki cerita tersendiri.",
-    },
-    {
-      id: "photography-photo-3",
-      image: galleryPlaceholder,
-      title: "Foto photography 03",
-      description: "Slot untuk karya fotografi tambahan yang dapat diganti kapan saja.",
-    },
+    hobbyPhoto("photography-01", "Leading lines",
+      "Red arches and orange railings frame a person at the far end of a covered walkway.", "10% 50%"),
+    hobbyPhoto("photography-02", "Light and shadow",
+      "Long shadows cross bright patches of grass on a slope."),
+    hobbyPhoto("photography-03", "Dappled light",
+      "Sunlight falls on a tree trunk and red foliage beside a tiled roof."),
   ],
   Badminton: [
     {

@@ -4,18 +4,17 @@ import DetailFlipModal from "./DetailFlipModal";
 import Reveal from "./motion/Reveal";
 import TiltCard from "./motion/TiltCard";
 import "./MyHobbies.css";
-import hobbyPhoto from "../../i.JPEG";
 import { hobbyGalleryData } from "../data/portfolioGalleryData";
 
 const hobbies = [
   {
     name: "Futsal",
-    image: "/images/hobbies/futsal.svg",
+    cover: hobbyGalleryData.Futsal[0],
     description: "A fast-paced game built around quick passes, close control, and teamwork.",
   },
   {
     name: "Hiking",
-    image: "/images/hobbies/hiking.svg",
+    cover: hobbyGalleryData.Hiking[0],
     description: "A chance to slow down, enjoy the outdoors, and take in a new view.",
   },
   {
@@ -25,7 +24,7 @@ const hobbies = [
   },
   {
     name: "Photography",
-    image: hobbyPhoto,
+    cover: hobbyGalleryData.Photography[0],
     description: "Framing light, color, and small moments worth remembering.",
   },
   {
@@ -55,7 +54,7 @@ function MyHobbies() {
         {hobbies.map((hobby, index) => (
           <Reveal key={hobby.name} delay={index * 0.07} distance={24} amount={0.12}>
             <TiltCard
-              className="hobby-card"
+              className={hobby.cover ? "hobby-card hobby-card--photo" : "hobby-card"}
               type="button"
               onClick={() => setSelectedHobby({
                 ...hobby,
@@ -67,7 +66,14 @@ function MyHobbies() {
               aria-haspopup="dialog"
               aria-label={`View details about ${hobby.name}`}
             >
-              <motion.img layoutId={`hobby-${hobby.name}`} src={hobby.image} alt="" loading="lazy" />
+              <motion.img
+                layoutId={`hobby-${hobby.name}`}
+                src={hobby.cover?.image ?? hobby.image}
+                style={{ objectPosition: hobby.cover?.objectPosition }}
+                alt={hobby.cover?.alt ?? ""}
+                loading="lazy"
+                decoding="async"
+              />
               <span className="hobby-card__shade" aria-hidden="true" />
               <span className="hobby-card__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <span className="hobby-card__title">{hobby.name}</span>
