@@ -26,50 +26,38 @@ function ProfilePhotoStack() {
   }
 
   return (
-    <div className="photo-stack-wrap">
-      <div className="photo-stack" aria-label="Interactive profile photo carousel">
-        {photos.map((photo, index) => {
-          const depth = (index - activePhoto + photos.length) % photos.length;
-          const isActive = depth === 0;
-          const position = stackPositions[depth];
+    <div className="photo-stack-wrap" role="group" aria-label="Portraits of Rasya">
+      <button className="photo-stack" type="button" onClick={showNextPhoto}>
+        <span className="photo-stack__stage">
+          {photos.map((photo, index) => {
+            const depth = (index - activePhoto + photos.length) % photos.length;
+            const isActive = depth === 0;
+            const position = stackPositions[depth];
 
-          return (
-            <div
-              className={`photo-stack__card${isActive ? " photo-stack__card--active" : ""}`}
-              key={photo.src}
-              style={{
-                "--stack-depth": depth,
-                "--stack-x": position.x,
-                "--stack-y": position.y,
-                "--stack-rotation": position.rotation,
-                "--stack-scale": position.scale,
-                "--card-opacity": position.opacity,
-              }}
-              aria-hidden={!isActive}
-            >
-              {isActive ? (
-                <button
-                  className="photo-stack__button"
-                  type="button"
-                  onClick={showNextPhoto}
-                  aria-label={`Photo ${activePhoto + 1} of ${photos.length}. Show next photo.`}
-                >
-                  <img src={photo.src} alt={photo.alt} draggable="false" />
-                </button>
-              ) : (
-                <img src={photo.src} alt="" aria-hidden="true" draggable="false" />
-              )}
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="photo-stack__meta">
-        <p className="photo-stack__hint">Click to explore <span aria-hidden="true">↗</span></p>
-        <p className="photo-stack__count" aria-live="polite">
-          {String(activePhoto + 1).padStart(2, "0")} <span>/</span> {String(photos.length).padStart(2, "0")}
-        </p>
-      </div>
+            return (
+              <span
+                className={`photo-stack__card${isActive ? " photo-stack__card--active" : ""}`}
+                key={photo.src}
+                style={{
+                  "--stack-depth": depth,
+                  "--stack-x": position.x,
+                  "--stack-y": position.y,
+                  "--stack-rotation": position.rotation,
+                  "--stack-scale": position.scale,
+                  "--card-opacity": position.opacity,
+                }}
+                aria-hidden={!isActive}
+              >
+                <img src={photo.src} alt={photo.alt} draggable="false" />
+              </span>
+            );
+          })}
+        </span>
+        <span className="photo-stack__hint">Next photo</span>
+      </button>
+      <p className="photo-stack__count" aria-live="polite" aria-atomic="true">
+        {String(activePhoto + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
+      </p>
     </div>
   );
 }
